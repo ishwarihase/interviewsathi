@@ -2,6 +2,8 @@
 
 **Practice interviews out loud — in English or Hindi. Free, private, on your own device.**
 
+**Live demo:** https://interviewsathi-mu.vercel.app (hosted free on Vercel - no sign-up needed to try it)
+
 InterviewSathi is a voice-first interview practice app built for engineering
 students in tier-2/tier-3 India. Most students prepare for interviews by
 reading, but interviews are *spoken*. InterviewSathi lets you answer real
