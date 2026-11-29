@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InterviewSathi - Practice interviews out loud</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" style="vertical-align:-4px"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg> InterviewSathi</div>
+  <div class="tagline">Practice interviews out loud - in English or Hindi. Free, private, on your own device.</div>
+</header>
+
+<main>
+  <!-- HOME: pick a question -->
+  <section id="screen-home" class="screen">
+    <div class="row between">
+      <h2>Choose a question</h2>
+      <button id="btn-progress" class="ghost">My progress</button>
+    </div>
+    <div id="cat-chips" class="chips">
+      <button class="chip active" data-cat="All">All</button>
+      <button class="chip" data-cat="HR">HR</button>
+      <button class="chip" data-cat="Technical">Technical</button>
+      <button class="chip" data-cat="Situational">Situational</button>
+    </div>
+    <div id="question-list" class="qlist"></div>
+  </section>
+
+  <!-- PRACTICE: record your answer -->
+  <section id="screen-practice" class="screen hidden">
+    <button class="ghost back" data-go="home">← Back</button>
+    <div class="qcard big">
+      <div class="qcat" id="p-cat"></div>
+      <div class="qtext" id="p-text"></div>
+      <details class="hint"><summary>How to structure this answer</summary><div id="p-hint"></div></details>
+    </div>
+
+    <div class="row center gap">
+      <label for="lang">Answer language:</label>
+      <select id="lang">
+        <option value="en-IN">English (India)</option>
+        <option value="hi-IN">हिंदी (Hindi)</option>
+      </select>
+    </div>
+
+    <div class="reczone">
+      <button id="btn-mic" class="mic" aria-label="Record"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3M8 22h8"/></svg></button>
+      <div id="rec-status" class="status">Tap the mic and start speaking</div>
+      <div id="rec-timer" class="timer">0:00</div>
+    </div>
+
+    <div id="no-mic" class="notice hidden">
+      Your browser does not support microphone input here. No problem - type your answer below.
+      <em>(Tip: open this app in Chrome for voice.)</em>
+    </div>
+
+    <textarea id="transcript" rows="6" placeholder="Your spoken answer will appear here... (you can also type or edit it)"></textarea>
+
+    <div class="row center gap">
+      <button id="btn-feedback" class="primary" disabled>Get feedback</button>
+      <button id="btn-clear" class="ghost">Clear</button>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="screen-feedback" class="screen hidden">
+    <div class="row between">
+      <h2 id="f-question"></h2>
+    </div>
+    <div class="scorewrap">
+      <div class="ring"><span id="f-overall">0</span></div>
+      <div class="scorelabel">overall score</div>
+    </div>
+    <div class="metrics" id="f-metrics"></div>
+    <h3>What we heard</h3>
+    <div id="f-transcript" class="heard"></div>
+    <h3>How to improve</h3>
+    <ul id="f-feedback" class="fb"></ul>
+    <h3>What a strong answer covers</h3>
+    <ul id="f-strong" class="fb strong"></ul>
+    <div class="row center gap">
+      <button id="btn-retry" class="primary">Try again</button>
+      <button id="btn-nextq" class="ghost">Next question →</button>
+      <button class="ghost back" data-go="home">Home</button>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section id="screen-progress" class="screen hidden">
+    <button class="ghost back" data-go="home">← Back</button>
+    <h2>My progress</h2>
+    <div id="prog-stats" class="stats"></div>
+    <div id="prog-list" class="plist"></div>
+  </section>
+</main>
+
+<footer>
+  Built for students who were never taught how interviews sound. All analysis runs locally - your voice never leaves your device.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
