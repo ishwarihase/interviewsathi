@@ -18,7 +18,11 @@ from datetime import datetime
 from flask import Flask, jsonify, request
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-DB_DIR = os.path.join(BASE, "data")
+DB_DIR = (
+    os.path.join("/tmp", "interviewsathi-data")
+    if os.environ.get("VERCEL")
+    else os.path.join(BASE, "data")
+)
 DB = os.path.join(DB_DIR, "history.db")
 
 app = Flask(__name__, static_folder="static", static_url_path="")
