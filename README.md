@@ -54,12 +54,6 @@ No API keys. No accounts. No internet needed after install.
 Your voice is converted to text **in your browser**. Only the text is analysed,
 locally, by the app itself. Nothing is uploaded anywhere.
 
-## Screenshots
-
-| Home | Practice | Feedback |
-| --- | --- | --- |
-| ![home](docs/screenshot-home.png) | ![practice](docs/screenshot-practice.png) | ![feedback](docs/screenshot-feedback.png) |
-
 ## Roadmap
 
 - Company-specific question packs (TCS, Infosys, Wipro drives)
